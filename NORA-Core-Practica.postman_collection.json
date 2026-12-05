@@ -1,0 +1,156 @@
+{
+  "info": {
+    "name": "NORA Core · Práctica Kotlin",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Consultas públicas de solo lectura. Productos ficticios, sin token."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://nora-core.tech-solutions.cl"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 · Listar productos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "{{baseUrl}}/api/demo/mobile/productos"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+              "pm.test(\"Seis productos\", function () { pm.expect(pm.response.json()).to.have.lengthOf(6); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 · Consultar producto 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "{{baseUrl}}/api/demo/mobile/productos/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 · Filtrar audio",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "{{baseUrl}}/api/demo/mobile/productos?categoria=audio"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+              "pm.test(\"Dos productos de audio\", function () { const data=pm.response.json(); pm.expect(data).to.have.lengthOf(2); data.forEach(p=>pm.expect(p.categoria).to.eql(\"audio\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 · Lista vacía",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "{{baseUrl}}/api/demo/mobile/productos?categoria=inexistente"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+              "pm.test(\"Lista vacía válida\", function () { pm.expect(pm.response.json()).to.eql([]); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 · Producto inexistente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "{{baseUrl}}/api/demo/mobile/productos/999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });",
+              "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 · ID inválido",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "{{baseUrl}}/api/demo/mobile/productos/texto"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", function () { pm.response.to.have.status(422); });",
+              "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
