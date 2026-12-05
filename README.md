@@ -6,14 +6,13 @@ Proyecto de **DSY1105 · Desarrollo de Aplicaciones Móviles** (Duoc UC).
 
 ## Equipo
 
-| Integrantes |
-|---|---|
-| [Axel Brogi]
-| [Rodrigo Godoy]
+**Integrantes**
 
-- **Docente:** [Juan Azocar Malverde]
-- **Socio formador:** NORA Core · Tech Solutions
-- **Sede:** [Duoc Plaza Vespucio]
+| Axel Brogi|
+| Rodrigo Godoy|
+
+- **Docente:** Juan Azocar Malverde
+- **Sede:** Duoc Plaza Vespucio
 
 ## Qué hace la app
 
